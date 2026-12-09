@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ heading }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h1>{{ heading }}</h1>
+  <form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    <button>Сохранить</button>
+  </form>
+  <p><a href="/">К списку фильмов</a></p>
+</body>
+</html>

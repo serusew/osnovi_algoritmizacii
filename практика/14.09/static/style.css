@@ -1,0 +1,7 @@
+body { max-width: 700px; margin: 32px auto; padding: 0 16px; font: 16px/1.5 Arial, sans-serif; color: #233649; }
+h1 { line-height: 1.2; }
+input, select, textarea, button { font: inherit; padding: 5px; max-width: 100%; }
+button { background: #285d78; color: white; border: 0; border-radius: 4px; padding: 7px 14px; cursor: pointer; }
+a { color: #245d80; }
+.error, .errorlist { color: #a32727; }
+.result { border-left: 4px solid #388277; padding: 8px 14px; background: #edf5f2; }

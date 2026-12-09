@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Калькулятор ИМТ</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h1>Калькулятор ИМТ</h1>
+  <form method="post">
+    {{ form.hidden_tag() }}
+    {% for error in form.csrf_token.errors %}<p class="error">{{ error }}</p>{% endfor %}
+    {% for field in [form.weight, form.height, form.age] %}
+    <p>{{ field.label }}<br>
+      {% if field == form.weight %}{{ field(type="number", step="any") }}{% else %}{{ field() }}{% endif %}
+      {% for error in field.errors %}<span class="error">{{ error }}</span>{% endfor %}
+    </p>
+    {% endfor %}
+    <button>Рассчитать</button>
+  </form>
+</body>
+</html>

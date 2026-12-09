@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кинотека</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h1>Кинотека</h1>
+  <nav><a href="/movies/add/">Добавить фильм</a> · <a href="/directors/add/">Добавить режиссёра</a> · <a href="/genres/add/">Добавить жанр</a></nav>
+  <form method="get">
+    <p><label>Название <input name="q" value="{{ query }}"></label></p>
+    <label>Жанр <select name="genre"><option value="">Все жанры</option>
+      {% for genre in genres %}
+      <option value="{{ genre.id }}" {% if genre.pk|stringformat:"s" == selected_genre %}selected{% endif %}>{{ genre.name }}</option>
+      {% endfor %}
+    </select></label>
+    <label>Порядок <select name="sort">
+      <option value="title">По названию</option>
+      <option value="-year" {% if sort == "-year" %}selected{% endif %}>Сначала новые</option>
+      <option value="-rating" {% if sort == "-rating" %}selected{% endif %}>По рейтингу</option>
+    </select></label>
+    <button>Показать</button>
+  </form>
+  {% for movie in movies %}
+  <article><h2>{{ movie.title }} ({{ movie.year }}) — {{ movie.director }}</h2>
+  <p>{{ movie.genre }} · {{ movie.duration_minutes }} мин · Рейтинг {{ movie.rating }}/10</p></article>
+  {% empty %}<p>Фильмы не найдены.</p>{% endfor %}
+</body>
+</html>
