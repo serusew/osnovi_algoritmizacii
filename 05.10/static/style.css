@@ -1,0 +1,15 @@
+body { max-width: 720px; margin: 32px auto; padding: 0 16px; font: 16px/1.5 Arial, sans-serif; color: #243142; }
+h1, h2 { line-height: 1.2; }
+a { color: #225d91; }
+input, textarea, select, button { font: inherit; padding: 5px; }
+button { cursor: pointer; }
+article { border-bottom: 1px solid #ccc; padding: 12px 0; }
+.error, .errorlist { color: #a32121; }
+body { background: #17202b; color: white; }
+.battery { background: #47515c; margin-bottom: 20px; }
+.battery div { height: 24px; }
+article { padding: 12px; margin: 8px 0; border: 0; }
+.ok { background: #234b36; }
+.warning { background: #66511d; }
+.critical { background: #713531; }
+footer { margin-top: 24px; }

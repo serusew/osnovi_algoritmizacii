@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post">
+  {{ form.hidden_tag() }}
+  {% for field in [form.title, form.description, form.deadline, form.priority] %}
+  <p>{{ field.label }}<br>{{ field() }}
+  {% for error in field.errors %}<span class="error">{{ error }}</span>{% endfor %}</p>
+  {% endfor %}
+  <button>Сохранить</button>
+</form>
+<a href="/">К списку</a>
+{% endblock %}

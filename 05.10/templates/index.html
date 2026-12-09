@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Заряд батареи: {{ (battery / 100 * 100)|round|int }}%</h2>
+<div class="battery"><div style="width: {{ battery }}%; background: {% if battery < 20 %}red{% elif battery < 50 %}orange{% else %}green{% endif %}"></div></div>
+{% for system in systems %}
+<article class="{{ system.status }}">
+  <b>{{ system.name }}</b> · {{ system.value }} {{ system.unit }}
+  {% if system.status == "ok" %}🟢 Норма
+  {% elif system.status == "warning" %}🟡 Предупреждение
+  {% elif system.status == "critical" %}🔴 ⚠ ТРЕБУЕТ ВНИМАНИЯ{% endif %}
+  {% if system.value > 90 %}🔥 перегрев{% endif %}
+</article>
+{% else %}<p>Все системы отключены</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,12 @@
+body { max-width: 720px; margin: 32px auto; padding: 0 16px; font: 16px/1.5 Arial, sans-serif; color: #243142; }
+h1, h2 { line-height: 1.2; }
+a { color: #225d91; }
+input, textarea, select, button { font: inherit; padding: 5px; }
+button { cursor: pointer; }
+article { border-bottom: 1px solid #ccc; padding: 12px 0; }
+.error, .errorlist { color: #a32121; }
+.dark { background: #202835; color: white; }
+.dark a { color: #a7d6ff; }
+article { padding-left: 12px; }
+.late { border-left: 6px solid #ca4242; }
+.today { border-left: 6px solid #e6bb21; }

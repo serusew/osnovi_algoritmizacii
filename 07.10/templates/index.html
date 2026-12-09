@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<p>Выполнено {{ groups['Выполненные']|length }} из {{ total }}</p>
+<a href="/add">Добавить задачу</a>
+<button id="theme">Сменить тему</button>
+{% for name, tasks in groups.items() %}
+<section><h2>{{ name }}</h2>
+{% for task in tasks %}
+<article class="{% if name == 'Просроченные' %}late{% elif name == 'Сегодня' %}today{% endif %}">
+  <b>{{ task.title }}</b><p>{{ task.description }}</p>
+  <p>{{ task.deadline.strftime('%d.%m.%Y %H:%M') }} · Приоритет: {{ task.priority }}</p>
+  <form method="post" action="/toggle/{{ task.id }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button>{% if task.is_done %}Отменить выполнение{% else %}✓ Выполнить{% endif %}</button>
+  </form>
+  <a href="/edit/{{ task.id }}">Редактировать</a>
+  <form method="post" action="/delete/{{ task.id }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Удалить</button>
+  </form>
+</article>
+{% else %}<p>Нет задач</p>{% endfor %}</section>
+{% endfor %}
+<script>
+document.getElementById("theme").onclick = function () {
+  document.body.classList.toggle("dark");
+  localStorage.setItem("todo-theme", document.body.className);
+};
+</script>
+{% endblock %}
