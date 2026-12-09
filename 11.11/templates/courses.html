@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="/courses/add/">Добавить курс</a>
+{% for course in courses %}
+<article><h2>{{ course.title }}</h2><p>{{ course.description }}</p>
+<p>Мест: {{ course.seats }}</p><a href="/courses/{{ course.pk }}/edit/">Редактировать</a></article>
+{% empty %}<p>Курсов пока нет.</p>{% endfor %}
+{% endblock %}

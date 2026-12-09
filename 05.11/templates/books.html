@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="/books/add/">Добавить книгу</a>
+
+<ul>{% for book in books %}
+<li>{{ book.title }} — {{ book.author }}, {{ book.year }}</li>
+{% empty %}<li>Книг пока нет.</li>{% endfor %}</ul>
+{% endblock %}

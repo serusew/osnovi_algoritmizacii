@@ -1,0 +1,23 @@
+[
+  {
+    "model": "school.author",
+    "pk": 1,
+    "fields": {
+      "name": "Александр Пушкин"
+    }
+  },
+  {
+    "model": "school.author",
+    "pk": 2,
+    "fields": {
+      "name": "Антуан де Сент-Экзюпери"
+    }
+  },
+  {
+    "model": "school.author",
+    "pk": 3,
+    "fields": {
+      "name": "Джон Толкин"
+    }
+  }
+]

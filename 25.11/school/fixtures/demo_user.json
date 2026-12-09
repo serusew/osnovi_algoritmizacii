@@ -1,0 +1,20 @@
+[
+{
+  "model": "auth.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$I0ZV4N9ocSv3r62aFnmO31$42q6HjTjeWMDOg1RawL6u4YeWhG2vmqyE9N8vmzv/hE=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "player1",
+    "first_name": "Алексей",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-09T04:00:00Z",
+    "groups": [],
+    "user_permissions": []
+  }
+}
+]

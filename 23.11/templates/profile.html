@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<p>Привет, {{ request.user.username }}!</p>
+<a href="/books/">К книгам</a>
+{% endblock %}
