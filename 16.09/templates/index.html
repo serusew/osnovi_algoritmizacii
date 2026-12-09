@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<form action="/weather" method="post">
+  <label>Город <input name="city" value="{{ city }}" required></label>
+  <button>Узнать погоду</button>
+</form>
+<p class="error">{{ error }}</p>
+{% endblock %}

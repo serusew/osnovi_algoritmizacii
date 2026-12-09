@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="/cart">Моя корзина</a>
+{% for code, product in products.items() %}
+<article><b>{{ product.name }}</b> · {{ product.category }} · {{ product.price }} ₽
+<form method="post" action="/add/{{ code }}"><button>Добавить в корзину</button></form></article>
+{% endfor %}
+{% endblock %}

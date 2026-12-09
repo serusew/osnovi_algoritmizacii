@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="get">
+  {% for name in days %}<button name="day" value="{{ name }}">{{ name }}</button>{% endfor %}
+</form>
+<h2>{{ day }}, {{ date.strftime('%d.%m.%Y') }}</h2>
+<ol>{% for lesson in lessons %}<li>{{ lesson }}</li>{% endfor %}</ol>
+{% endblock %}

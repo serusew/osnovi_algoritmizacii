@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Корзина</h2>
+{% for code, quantity in items.items() %}
+<article>{{ products[code].name }} — {{ quantity }} × {{ products[code].price }} ₽ = {{ quantity * products[code].price }} ₽
+<form method="post" action="/remove/{{ code }}"><button>Удалить позицию</button></form></article>
+{% else %}<p>Ваша корзина пока пуста. Загляните в каталог!</p>{% endfor %}
+<p>Всего товаров: {{ count }} · Позиций: {{ items|length }} · Итого: {{ total }} ₽</p>
+{% if items %}
+<form method="post" action="/clear" onsubmit="return confirm('Очистить корзину?')"><button>Очистить корзину</button></form>
+{% endif %}
+<a href="/">В каталог</a>
+{% endblock %}

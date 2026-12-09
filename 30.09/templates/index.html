@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<p>Посещений: <strong>{{ count }}</strong></p>
+<form action="/reset" method="post"><button>Сбросить счётчик</button></form>
+<a href="/">Посетить главную</a>
+{% endblock %}

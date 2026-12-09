@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ city.name }}, {{ city.country }}</h2>
+<p>Температура: {{ current.temperature_2m }} °C</p>
+<p>Ветер: {{ current.wind_speed_10m }} км/ч</p>
+<p>Влажность: {{ current.relative_humidity_2m }} %</p>
+<p>Время запроса: {{ time }}</p>
+<a href="/">Выбрать другой город</a>
+{% endblock %}
